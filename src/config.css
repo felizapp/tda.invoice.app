@@ -1,0 +1,29 @@
+.kinds [aria-selected=true]{border-bottom-color:var(--kd,var(--gold))}
+.bar{border-top:4px solid var(--kd)}
+.lgrow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.logo.th,.br .logo{width:96px;height:60px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:4px;background:#fff;text-align:center}
+.logo.th img,.br .logo img{width:86px;height:50px;object-fit:contain}
+.br .logo small{color:var(--mut);font-size:13px}
+.logo.bad img{display:none}
+.logo.bad::after{content:"Không tải được logo";font:12px/15px Arial,sans-serif;color:#b3261e;padding:4px}
+#cfg{width:min(1080px,calc(100vw - 32px));overflow:hidden}
+#cfg .cl{position:relative}
+#cfg .cb{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0;flex:1;overflow:hidden}
+#cfg .cl{overflow:auto;padding:16px 22px;max-height:calc(100vh - 190px)}
+#cfg .cp{overflow:auto;padding:16px;background:#dfe5ec;max-height:calc(100vh - 190px)}
+#cfg .sheet{width:794px}
+#cfg h3{margin:20px 0 8px;font-size:14px;font-weight:600}#cfg p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.ck3{display:flex;border-bottom:1px solid var(--bd)}
+.ck3 button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px;color:var(--mut)}
+.ck3 [aria-selected=true]{color:var(--navy);font-weight:600;border-color:var(--navy)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sw label,.br .ba .lnk{position:relative}
+.sw label{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 8px;border:1px solid var(--bd);border-radius:4px;cursor:pointer}
+.sw label:has(:checked){border-color:var(--navy);background:#f3f4fc;font-weight:600}.sw label:has(:focus-visible){outline:2px solid var(--gold)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw i{width:28px;height:20px;border-radius:2px}
+.br{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--bd2)}
+.br .s4{grid-column:span 4}.br .ba{grid-column:2;display:flex;gap:18px;font-size:13px}
+.br [type=file]{position:absolute;opacity:0;width:1px;height:1px}.br .ba .lnk{cursor:pointer}
+#cfg .errs{padding:0 22px 0 40px}
+@media (max-width:900px){#cfg .cb{display:block;overflow:auto}#cfg .cl,#cfg .cp{max-height:none;overflow:visible}.ck3{overflow-x:auto}.ck3 button{white-space:nowrap;min-height:44px}.br .s2,.br .s4{grid-column:span 6}.sw label,.br .ba .lnk{min-height:44px;display:flex;align-items:center}}
+@media print{.logo.bad::after{content:none}}

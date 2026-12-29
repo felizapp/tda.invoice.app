@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hóa đơn điện tử</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/app.css">
+<link rel="stylesheet" href="src/invoice.css">
+<link rel="stylesheet" href="src/manage.css">
+<link rel="stylesheet" href="src/config.css">
+</head>
+<body data-tab="form" data-view="table">
+<header class="top">
+  <h1>Hóa đơn điện tử</h1>
+  <nav class="kinds" role="tablist" aria-label="Loại hóa đơn">
+    <button role="tab" data-k="sale">Phát hành</button>
+    <button role="tab" data-k="dc">Nháp khách hàng</button>
+    <button role="tab" data-k="ds">Nháp nhà cung cấp</button>
+  </nav>
+</header>
+<div class="bar">
+  <button class="btn pri" id="back" data-in="edit">Lưu và về danh sách</button>
+  <button class="btn pri" id="new" data-in="table">Tạo mới</button>
+  <button class="btn" id="imp">Nhập Excel</button>
+  <button class="btn" id="tpl" data-in="table">Tải file Excel mẫu</button>
+  <button class="btn" id="exp" data-in="table">Xuất Excel</button>
+  <button class="btn" id="conf">Cấu hình hóa đơn</button>
+  <span class="sp"></span>
+  <button class="btn" id="del" data-in="edit">Xóa</button>
+  <button class="btn" id="convert" data-in="edit"></button>
+  <button class="btn" id="issue" data-in="edit">Ghi nhận đã xuất</button>
+  <button class="btn" id="xls" data-in="edit">Xuất Excel</button>
+  <button class="btn" id="printone" data-in="edit">In hoặc lưu PDF</button>
+  <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv" hidden>
+</div>
+<div class="tabs" role="tablist"><button role="tab" data-t="form">Nhập liệu</button><button role="tab" data-t="view">Xem hóa đơn</button></div>
+<section class="mng" id="mng" data-screen-label="Quản lý hóa đơn">
+  <div class="mtabs" id="mtabs" role="tablist" aria-label="Trạng thái"></div>
+  <div class="mflt">
+    <label class="q"><span>Tìm kiếm</span><input type="search" id="mq" placeholder="Tên, MST, số hóa đơn, nội dung; hoặc gõ: tháng 11, >100tr"></label>
+    <label><span>Thời gian</span><select id="mper"><option value="">Tất cả</option><option value="m">Tháng này</option><option value="pm">Tháng trước</option><option value="q">Quý này</option><option value="pq">Quý trước</option><option value="y">Năm nay</option><option value="x">Tự chọn ngày</option></select></label>
+    <div id="mrange" hidden><label><span>Từ ngày</span><input type="date" id="mfrom"></label><label><span>Đến ngày</span><input type="date" id="mto"></label></div>
+    <label><span>Thuế suất</span><select id="mrate"><option value="">Tất cả</option><option value="10">10%</option><option value="8">8%</option><option value="5">5%</option><option value="0">0%</option><option value="KCT">Không chịu thuế</option><option value="KKKNT">Không kê khai</option></select></label>
+    <label><span>Nội dung</span><select id="mchk"><option value="">Tất cả</option><option value="bad">Cần sửa</option><option value="ok">Đủ nội dung</option></select></label>
+    <label id="mfixw"><span>Xử lý sai sót</span><select id="mfix"><option value="">Tất cả</option><option value="notice">Đã báo 04/SS</option><option value="adjust">Đã được điều chỉnh</option><option value="replace">Đã bị thay thế</option><option value="is-adjust">Là hóa đơn điều chỉnh</option><option value="is-replace">Là hóa đơn thay thế</option></select></label>
+    <button class="lnk" id="mreset" hidden>Xóa bộ lọc</button>
+  </div>
+  <p class="msay" id="msay" hidden></p>
+  <div class="mbulk" id="mbulk" hidden></div>
+  <div class="mscroll" id="mscroll"><table class="mt"><thead id="mhead"></thead><tbody id="mbody"></tbody></table></div>
+  <div class="mfoot"><div id="msum"></div><div id="mpager"></div></div>
+  <button class="lnk" id="mdemo" hidden></button>
+</section>
+<main class="main">
+  <div class="left" data-screen-label="Form nhập liệu">
+    <div class="nav"><button id="prev" aria-label="Hóa đơn trước">‹</button><div class="cur" id="cur"></div><button id="next" aria-label="Hóa đơn sau">›</button></div>
+    <div class="scroll" id="form"></div>
+  </div>
+  <div class="right" id="view" data-screen-label="Tờ hóa đơn"><div class="pages" id="pages"></div></div>
+</main>
+<datalist id="pays"><option value="Chuyển khoản"><option value="Tiền mặt"><option value="Tiền mặt/Chuyển khoản"><option value="Đối trừ công nợ"></datalist>
+<dialog id="dlg" aria-label="Nhập từ Excel"></dialog>
+<dialog id="cfg" aria-label="Cấu hình hóa đơn"></dialog>
+<dialog id="box" aria-label="Chi tiết hóa đơn"></dialog>
+<div class="drop" id="drop" hidden>Thả file Excel vào đây</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="print"></div>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="src/core.js"></script>
+<script src="src/config.js"></script>
+<script src="src/invoice.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script src="src/excel.js"></script>
+<script src="src/excel-file.js"></script>
+<script src="src/excel-invoice.js"></script>
+<script src="src/manage.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
